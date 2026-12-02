@@ -176,7 +176,7 @@ this.templates.settingsWindow = {
 					type = "label",
 					name = "frame_caption",
 					style = "frame_title",
-					caption = "Even Distribution",
+					caption = {"settings-gui.title"},
 				},
 				{
 					type = "empty-widget",
@@ -705,8 +705,8 @@ this.templates.settingsWindow = {
 								{
 									type = "checkbox",
 									name = "cleanup_higher_quality",
-									caption = withInfo("[img=utility/warning_icon] Dump higher-quality items (Beta)"),
-									tooltip = "Beta: Dump can transfer valuable items above Normal quality to compatible destinations. Quality and personal requests are checked separately.",
+									caption = withInfo({"settings-gui.dump-higher-quality"}),
+									tooltip = {"settings-gui.dump-higher-quality-description"},
 									state = false,
 									onCreated = function(self)
 										self.state = _(self.gui.player):setting("cleanupHigherQuality") == true
@@ -718,8 +718,8 @@ this.templates.settingsWindow = {
 								{
 									type = "checkbox",
 									name = "cleanup_dump_ammo",
-									caption = withInfo("Dump ammo"),
-									tooltip = "Include ammunition when using Inventory Cleanup. Drag can still distribute ammunition.",
+									caption = withInfo({"settings-gui.dump-ammo"}),
+									tooltip = {"settings-gui.dump-ammo-description"},
 									state = true,
 									onCreated = function(self)
 										self.state = _(self.gui.player):setting("cleanupDumpAmmo") ~= false
@@ -834,12 +834,15 @@ this.templates.settingsWindow = {
 							-- end,
 							children = 
 							{
-								orderSwitch("freshness_order", "disableSpoiledFirst", "Spoiled first", "Fresh first",
-									"Choose which freshness group Drag and Dump offer first."),
-								orderSwitch("ammo_order", "cleanupStrongAmmoFirst", "Low tier ammo first", "High tier ammo first",
-									"Sets the Dump order for magazines, cannon shells, and rockets."),
-								orderSwitch("fuel_order", "cleanupHighFuelFirst", "Low fuel value first", "High fuel value first",
-									"Choose the order Dump offers fuel to compatible burners."),
+								orderSwitch("freshness_order", "disableSpoiledFirst",
+									{"settings-gui.spoiled-first"}, {"settings-gui.fresh-first"},
+									{"settings-gui.freshness-order-description"}),
+								orderSwitch("ammo_order", "cleanupStrongAmmoFirst",
+									{"settings-gui.low-tier-ammo-first"}, {"settings-gui.high-tier-ammo-first"},
+									{"settings-gui.ammo-order-description"}),
+								orderSwitch("fuel_order", "cleanupHighFuelFirst",
+									{"settings-gui.low-fuel-value-first"}, {"settings-gui.high-fuel-value-first"},
+									{"settings-gui.fuel-order-description"}),
 								orderSwitch("dump_logistic_requests", "cleanupIgnoreLogisticRequests",
 									{"settings-gui.dump-respect-requests"}, {"settings-gui.dump-ignore-requests"},
 									{"settings-gui.dump-requests-description"}),
@@ -923,7 +926,7 @@ this.templates.settingsWindow = {
 											type = "button",
 											name = "delay_type",
 											enabled = false,
-											caption = "s",
+											caption = {"settings-gui.seconds-unit"},
 											style = {
 												padding = 0,
 												width = 56, -- 38,
@@ -1017,7 +1020,7 @@ this.templates.settingsWindow = {
 											type = "button",
 											name = "range_type",
 											enabled = false,
-											caption = "tiles",
+											caption = {"settings-gui.tiles-unit"},
 											style = {
 												padding = 0,
 												width = 56, -- 38,

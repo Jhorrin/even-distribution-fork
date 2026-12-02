@@ -4,11 +4,8 @@ local windowName = "ed_module_choice"
 local options = {
     module = {locale = "ed-module-choice", ports = {"input", "modules", "cancel"}},
     nutrients = {
+        locale = "ed-nutrients-choice",
         ports = {"input", "fuel", "both", "cancel"},
-        labels = {
-            title = "Distribute nutrients", prompt = "Where do you want the nutrients?",
-            input = "Input slot", fuel = "Fuel slot", both = "Both", cancel = "Cancel",
-        },
     },
 }
 
@@ -22,7 +19,7 @@ function choice.allows(kind, port)
 end
 
 local function caption(option, key)
-    return option.labels and option.labels[key] or {option.locale .. "." .. key}
+    return {option.locale .. "." .. key}
 end
 
 function choice.open(player, kind)
