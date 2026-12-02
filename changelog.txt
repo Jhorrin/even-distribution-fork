@@ -1,4 +1,9 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.2.500
+Date: 2026-12-02
+  Bugfixes:
+    - Skip the enemy and neutral forces when enabling the logistics tab, fixing repeated Even Distribution research notifications with Castra Prime. Thanks to GreenTech-Solutions (Deadpoolweid).
+---------------------------------------------------------------------------------------------------
 Version: 2.2.4
 Date: 2026-11-14
   Changes:
